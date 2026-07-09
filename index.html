@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game Tebak Angka '123'</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="nav-container">
+    <a class="nav-link" href="user-storage.html">Manajemen User (JSON Storage) ➔</a>
+  </div>
+
+  <h1>Permainan Tebak Angka '123'</h1>
+  
+  <div class="contents">
+    <div class="child-content" id="gameboard">
+      <h2>Game Board</h2>
+      <hr>
+      <div id="before-game-display">
+        <h3>Tekan tombol "Bermain" di bawah jika sudah siap</h3>
+        <button class="button" id="play-button">Bermain</button>
+      </div>
+      <div id="during-game-display" hidden>
+        <h3>Silahkan menebak angka!</h3>
+        <h3>Jawaban Anda:</h3>
+        <h1>"<span id="session-user-answer-field"></span>"</h1>
+        <div class="answer-buttons-container">
+          <button class="answer-button" id="answer-1-button">1</button>
+          <button class="answer-button" id="answer-2-button">2</button>
+          <button class="answer-button" id="answer-3-button">3</button>
+        </div>
+        <div class="wrong-answer-message">
+          <span id="session-user-wrong-answer-field-container" style="display: none;">
+            "<span id="session-user-wrong-answer-field"></span>" bukanlah jawabannya...
+          </span>
+        </div>
+      </div>
+      <div id="after-game-display" hidden>
+        <h3>Selamat! Tebakan Anda Benar 🎉</h3>
+        <h3>Jawabannya adalah:</h3>
+        <h1>"<span id="session-true-answer-field"></span>"</h1>
+        <h3>Silakan muat ulang halaman ini untuk mencoba lagi</h3>
+      </div>
+    </div>
+
+    <div class="child-content" id="total-stats">
+      <h2>Statistik Permainan</h2>
+      <hr>
+      <div id="all-local-stats" style="width: 100%;">
+        <div class="local-stat-item">
+          <h3>Kemenangan Terbanyak (Local)</h3>
+          <h3 id="local-total-victory-field">0</h3>
+        </div>
+        <div class="local-stat-item">
+          <h3>Percobaan Salah Terbanyak (Local)</h3>
+          <h3 id="local-maximum-attempt-field">0</h3>
+        </div>
+        <div class="local-stat-item" style="margin-bottom: 1.5rem;">
+          <h3>Percobaan Salah Sesi Ini</h3>
+          <h3 id="session-user-attempts-amount-field" style="color: var(--secondary-color); background: linear-gradient(to right, #f472b6, #db2777); -webkit-background-clip: text;">0</h3>
+        </div>
+        <button class="button" id="destroy-data-button">Hapus Semua Data</button>
+      </div>
+    </div>
+    
+    <div class="child-content" id="instructions">
+      <h2>Cara Bermain</h2>
+      <hr>
+      <h3>Petunjuk permainan tebak angka:</h3>
+      <ul id="instructions-list">
+        <li>Anda harus mencari kombinasi angka yang terdiri dari angka <strong>"1"</strong>, <strong>"2"</strong>, dan <strong>"3"</strong> (misalnya "231" atau "123").</li>
+        <li>Angka yang ditebak hanya memiliki panjang 3 karakter saja. Kombinasi yang kurang atau lebih dari itu tidak valid.</li>
+        <li>Setiap angka hanya muncul tepat satu kali (kombinasi seperti "223" atau "111" tidak diperbolehkan).</li>
+        <li>Selamat bersenang-senang dan bermainlah dengan jujur!</li>
+      </ul>
+    </div>
+  </div>
+
+  <script src="js/game.js"></script>
+  <script>
+    // Penyesuaian kecil agar field teks salah tampil dinamis jika isinya tidak kosong
+    const wrongAnswerField = document.getElementById('session-user-wrong-answer-field');
+    const wrongAnswerContainer = document.getElementById('session-user-wrong-answer-field-container');
+    
+    const observer = new MutationObserver(function() {
+      if (wrongAnswerField.innerText.trim() !== '') {
+        wrongAnswerContainer.style.display = 'inline';
+      } else {
+        wrongAnswerContainer.style.display = 'none';
+      }
+    });
+    
+    observer.observe(wrongAnswerField, { childList: true, characterData: true, subtree: true });
+  </script>
+</body>
+</html>
